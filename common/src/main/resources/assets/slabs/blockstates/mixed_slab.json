@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "type": "slabs:mixed_slab",
+      "fabric:type": "slabs:mixed_slab"
+    }
+  }
+}

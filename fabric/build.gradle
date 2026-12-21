@@ -1,0 +1,69 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.fabricmc.fabric-loom'
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    runtimeOnly "maven.modrinth:sodium:${sodium_version}-fabric"
+}
+
+loom {
+    // Automatically enable Fabric access wideners if the file exists
+    def aw = project(':common').file("src/main/resources/${mod_id}.classtweaker")
+    if (aw.exists())
+        accessWidenerPath = aw
+
+    runs {
+        client {
+            client()
+            displayName = 'Fabric Client'
+            runDirectory = '../runs/client'
+        }
+        server {
+            server()
+            displayName = 'Fabric Server'
+            runDirectory = '../runs/server'
+        }
+        configureEach {
+            generateRunConfig = true
+            preferGradleTask = true
+//            systemProperties.put 'mixin.debug.export', 'true'
+        }
+    }
+
+//    splitEnvironmentSourceSets()
+//
+//    mods {
+//        "$mod_id" {
+//            // split sources
+//            sourceSet sourceSets.main
+//            sourceSet sourceSets.client
+//        }
+//    }
+}
+
+//fabricApi.configureDataGeneration()
+//sourceSets.main.resources.exclude 'src/main/generated/.cache/*'
+
+//import groovy.json.JsonOutput
+//import groovy.json.JsonSlurper
+//import net.fabricmc.loom.task.RemapJarTask
+//
+//tasks.withType(RemapJarTask).configureEach {
+//    exclude "**/fabric/data/**"
+//
+//    filesMatching("fabric.mod.json") {
+//        def file = it.file
+//        def parsed = new JsonSlurper().parse file
+//        def entrypoints = parsed.entrypoints
+//        if (entrypoints)
+//            entrypoints.remove("fabric-datagen")
+//        if (entrypoints.empty)
+//            parsed.remove entrypoints
+//        file.text = JsonOutput.toJson parsed
+//    }
+//}

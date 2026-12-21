@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "package": "net.anawesomguy.slabs.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixins": ["BlockItemMixin", "ServerLevelMixin", "ServerPlayerGameModeMixin", "SlabBlockMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

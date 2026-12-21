@@ -1,0 +1,51 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.neoforged.moddev'
+}
+
+neoForge {
+    version = neoforge_version
+
+    // Automatically enable NeoForge AccessTransformers if the file exists
+    def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
+    if (at.exists())
+        accessTransformers.from at.absolutePath
+
+    runs {
+        configureEach {
+            systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+            systemProperty('terminal.jline', 'true')
+            ideName = "NeoForge ${name.capitalize()} (${project.path})" // Unify the run config names with fabric
+        }
+        client {
+            client()
+            gameDirectory = mkdir('../runs/client')
+        }
+        data {
+            clientData()
+            gameDirectory = mkdir('../runs/data')
+            // DataGen can be run by - "./gradlew :neoforge:runData" in Terminal.
+            // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+        server {
+            server()
+            gameDirectory = mkdir('../runs/server')
+        }
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+//    def forgeVer = "$minecraft_version-$forge_version"
+//    compileOnly("net.minecraftforge:fmlloader:$forgeVer") { transitive = false }
+//    compileOnly("net.minecraftforge:forge:$forgeVer:universal") { transitive false }
+
+    runtimeOnly "maven.modrinth:sodium:${sodium_version}-neoforge"
+}
+
+sourceSets.main.resources { srcDir 'src/generated/resources' }

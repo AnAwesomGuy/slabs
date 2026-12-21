@@ -1,0 +1,129 @@
+plugins {
+    // https://fabricmc.net/develop/
+    id "net.fabricmc.fabric-loom" version "1.20-SNAPSHOT" apply false
+    // https://projects.neoforged.net/neoforged/moddevgradle
+    id "net.neoforged.moddev" version "2.0.+" apply false
+    id "me.modmuss50.mod-publish-plugin" version "2.+"
+}
+
+allprojects {
+    version = mod_version + "+" + minecraft_version
+    group = maven_group
+}
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+subprojects {
+    apply plugin: "java"
+    apply plugin: "java-library"
+//    apply plugin: "maven-publish"
+
+    base.archivesName = mod_id
+
+    def modProperties = project.provider {
+        [
+                version      : mod_version,
+                mod_id       : mod_id,
+                display_name : display_name,
+                github_repo  : "http://github.com/" + github,
+                modrinth_id  : modrinth_id,
+                curseforge_id: curseforge_id,
+                description  : providers.gradleProperty("description"),
+        ]
+    }
+
+    processResources {
+        def properties = modProperties.get()
+
+        var jsonProperties = properties.collectEntries {
+            key, value -> [(key): value.toString().replace("\n", "\\\\n")]
+        }
+
+        inputs.properties properties
+
+        filesMatching(["META-INF/*mods.toml"]) {
+            expand properties
+            filter { it.empty ? null : it }
+        }
+
+        filesMatching(["fabric.mod.json", "pack.mcmeta"]) {
+            expand jsonProperties
+        }
+
+        doLast {
+            fileTree(dir: outputs.files.asPath, includes: ["**/*.json", "**/*.mcmeta"]).each {
+                it.text = JsonOutput.toJson(new JsonSlurper().parse(it))
+            }
+        }
+    }
+
+    repositories {
+        exclusiveContent {
+            forRepositories maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+            filter { includeGroup "maven.modrinth" }
+        }
+    }
+
+    java {
+//        withSourcesJar()
+//        withJavadocJar()
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
+    }
+
+    [jar/*, sourcesJar*/]*.configure {
+        from "LICENSE"
+    }
+}
+
+publishMods {
+    changelog = project.changelog
+    type = STABLE
+
+//    def fabricJar = project.provider { project(":fabric").shadowJar }.flatMap { it.archiveFile }
+//    def neoForgeJar = project.provider { project(":neoforge").shadowJar }.flatMap { it.archiveFile }
+    def universalJar = project.provider { rootProject.jar }.flatMap { it.archiveFile }
+
+    file = universalJar
+//    additionalFiles.from fabricJar, neoforgeJar
+    version = project.version
+    displayName = "[All 26.3] $display_name $project.version"
+    modLoaders.addAll "fabric", "neoforge", "forge"
+
+    curseforge {
+        accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
+        dryRun = !accessToken.present
+        projectId = curseforge_id
+        clientRequired = true
+        serverRequired = true
+
+        minecraftVersionRange {
+            start = "26.3"
+            end = "26.3"
+        }
+    }
+
+    modrinth {
+        accessToken = providers.environmentVariable("MODRINTH_TOKEN")
+        dryRun = !accessToken.present
+        projectId = modrinth_id
+        environment = CLIENT_AND_SERVER
+
+        minecraftVersionRange {
+            start = "26.3"
+            end = "26.3"
+            includeSnapshots = true
+        }
+    }
+
+    github {
+        accessToken = providers.environmentVariable("GITHUB_TOKEN")
+        dryRun = !accessToken.present
+        repository = github
+        commitish = "main"
+        tagName = project.version
+    }
+}
