@@ -20,4 +20,4 @@ config = "${mod_id}.neo.mixins.json"
 [[dependencies.${mod_id}]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"

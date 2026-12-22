@@ -29,7 +29,7 @@
     "${mod_id}.fabric.mixins.json"
   ],
   "depends": {
-    "minecraft": ">=26",
-    "fabric-resource-loader-v0": "*"
+    "minecraft": ">=26.4",
+    "fabric-api": "*"
   }
 }
