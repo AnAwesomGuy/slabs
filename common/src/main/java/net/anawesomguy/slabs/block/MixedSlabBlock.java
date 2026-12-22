@@ -9,6 +9,7 @@ import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -31,6 +32,9 @@ import java.util.List;
 
 // see NeoMixedSlabBlock
 public class MixedSlabBlock extends Block implements EntityBlock {
+    //TODO make explosions affect the top and bottom of slabs independently
+    //TODO proper explosion resistances
+
     public MixedSlabBlock(Properties properties) {
         super(properties);
     }
@@ -114,7 +118,7 @@ public class MixedSlabBlock extends Block implements EntityBlock {
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof CommonMixedSlabBlockEntity slab) {
             Entity breaker = params.getOptionalParameter(LootContextParams.THIS_ENTITY);
-            if (breaker != null) {
+            if (breaker instanceof LivingEntity) {
                 Boolean topHalf = breaker instanceof ServerPlayer player ?
                     Boolean.valueOf(((PlayerGameModeExtension)player.gameMode).slabs$isMiningSlabTopHalf()) :
                     Slabs.lookingAtTopHalf(breaker);
