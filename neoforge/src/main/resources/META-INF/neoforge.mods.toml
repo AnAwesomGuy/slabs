@@ -14,6 +14,8 @@ displayURL = "http://modrinth.com/mod/${modrinth_id}"
 config = "${mod_id}.mixins.json"
 [[mixins]]
 config = "${mod_id}.client.mixins.json"
+[[mixins]]
+config = "${mod_id}.neo.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId = "minecraft"

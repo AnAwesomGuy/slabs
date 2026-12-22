@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(ServerPlayerGameMode.class)
 abstract class ServerPlayerGameModeMixin {
     @ModifyArg(method = "destroyBlock", index = 1, at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayerGameMode;removeBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;ZLnet/minecraft/world/item/ItemStack;)Z"))
-    private BlockState changeRemoveBlockState(BlockState arg, @Local(name = "state") BlockState state) {
-        return arg.is(SlabsObjects.MIXED_SLAB_BLOCK) ? state : arg;
+    private static BlockState changeRemoveBlockState(BlockState arg, @Local(name = "state") BlockState state) {
+        return state.is(SlabsObjects.MIXED_SLAB_BLOCK) ? state : arg;
     }
 }

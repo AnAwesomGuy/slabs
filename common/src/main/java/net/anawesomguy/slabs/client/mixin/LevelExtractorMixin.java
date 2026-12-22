@@ -32,8 +32,6 @@ import java.util.SortedSet;
 
 @Mixin(LevelExtractor.class)
 abstract class LevelExtractorMixin {
-    //TODO fix the block breaking overlay (it currently covers both slabs for some strange reason that i can't figure out)
-
     @Shadow // can't be null in the methods used
     private /*@Nullable*/ ClientLevel level;
 
