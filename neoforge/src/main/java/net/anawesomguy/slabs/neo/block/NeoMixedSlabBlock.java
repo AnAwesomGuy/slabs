@@ -2,7 +2,7 @@ package net.anawesomguy.slabs.neo.block;
 
 import net.anawesomguy.slabs.SidedUtil;
 import net.anawesomguy.slabs.Slabs;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.block.MixedSlabBlock;
 import net.anawesomguy.slabs.impl.PlayerGameModeExtension;
 import net.anawesomguy.slabs.registry.SlabsObjects;
@@ -36,7 +36,7 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
 
     @Override
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab ?
+        return level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab ?
             Math.max(mixedSlab.getTopState().getLightEmission(level, pos),
                      mixedSlab.getBottomState().getLightEmission(level, pos)) :
             super.getLightEmission(state, level, pos);
@@ -48,7 +48,7 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
         if (includeData) // components are added for me in ServerGamePacketListenerImpl#handlePickItemFromBlock
             return SlabsObjects.MIXED_SLAB_BLOCK_ITEM.getDefaultInstance();
 
-        if (level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab) {
+        if (level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
             // can't use the player game mode extension thing because that is only updated on block left click
             Boolean topHalf = Slabs.lookingAtTopHalf(player);
             if (topHalf != null)
@@ -80,7 +80,7 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
         // only step and fall sounds are left, so we just always give the top state's sound because you step and fall on the top
 
         // for Fabric, EntityMixin deals with the step sounds and LivingEntityMixin deals with the fall sounds
-        return level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab ?
+        return level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab ?
             mixedSlab.getTopState().getSoundsKey(level, pos, entity) : // steal sounds from the top most of the time
             super.getSounds(state, level, pos, entity);
     }
@@ -93,7 +93,7 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
         BlockState newState = null;
 
         if (data != null)
-            if (level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab) {
+            if (level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
                 // replace with bottom if top was mined and replace with top if bottom was mined
                 newState = data.slabs$isMiningSlabTopHalf() ? mixedSlab.getBottomState() : mixedSlab.getTopState();
             } else

@@ -2,7 +2,7 @@ package net.anawesomguy.slabs.client.block;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 // for the BlockItem
-public class MixedSlabSpecialRenderer implements SpecialModelRenderer<CommonMixedSlabBlockEntity.BlockStatePair> {
+public class MixedSlabSpecialRenderer implements SpecialModelRenderer<MixedSlabBlockEntity.BlockStatePair> {
     protected static final ThreadLocal<BlockModelRenderState> RENDER_STATES =
         ThreadLocal.withInitial(BlockModelRenderState::new);
     protected static final BlockDisplayContext BLOCK_DISPLAY_CONTEXT = BlockDisplayContext.create();
@@ -40,7 +40,7 @@ public class MixedSlabSpecialRenderer implements SpecialModelRenderer<CommonMixe
     }
 
     @Override
-    public void submit(CommonMixedSlabBlockEntity.@Nullable BlockStatePair data, PoseStack poseStack, SubmitNodeCollector nodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
+    public void submit(MixedSlabBlockEntity.@Nullable BlockStatePair data, PoseStack poseStack, SubmitNodeCollector nodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
         // ignores foil bc idk how to make it not
         BlockModelRenderState renderState = RENDER_STATES.get();
         if (data == null) {
@@ -68,11 +68,11 @@ public class MixedSlabSpecialRenderer implements SpecialModelRenderer<CommonMixe
     }
 
     @Override
-    public CommonMixedSlabBlockEntity.@Nullable BlockStatePair extractArgument(ItemStack stack) {
+    public MixedSlabBlockEntity.@Nullable BlockStatePair extractArgument(ItemStack stack) {
         return stack.get(SlabsObjects.MIXED_SLAB_DATA);
     }
 
-    public static class Unbaked implements SpecialModelRenderer.Unbaked<CommonMixedSlabBlockEntity.BlockStatePair> {
+    public static class Unbaked implements SpecialModelRenderer.Unbaked<MixedSlabBlockEntity.BlockStatePair> {
         public static final Unbaked INSTANCE = new Unbaked();
         public static final MapCodec<Unbaked> CODEC = MapCodec.unit(INSTANCE);
 

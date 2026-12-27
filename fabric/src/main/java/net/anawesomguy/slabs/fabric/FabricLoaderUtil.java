@@ -1,7 +1,7 @@
 package net.anawesomguy.slabs.fabric;
 
 import net.anawesomguy.slabs.LoaderUtil;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -17,8 +17,8 @@ import org.jetbrains.annotations.Nullable;
 
 public final class FabricLoaderUtil extends LoaderUtil {
     @Override
-    public CommonMixedSlabBlockEntity createMixedSlabBlockEntity(BlockPos pos, BlockState state) {
-        return new CommonMixedSlabBlockEntity(pos, state);
+    public MixedSlabBlockEntity createMixedSlabBlockEntity(BlockPos pos, BlockState state) {
+        return new MixedSlabBlockEntity(pos, state);
     }
 
     @Override
@@ -32,8 +32,8 @@ public final class FabricLoaderUtil extends LoaderUtil {
 
     @Override
     @Nullable
-    public CommonMixedSlabBlockEntity.BlockStatePair getMixedSlabData(BlockGetter level, BlockPos pos) {
-        return level.getBlockEntityRenderData(pos) instanceof CommonMixedSlabBlockEntity.BlockStatePair pair
+    public MixedSlabBlockEntity.BlockStatePair getMixedSlabData(BlockGetter level, BlockPos pos) {
+        return level.getBlockEntityRenderData(pos) instanceof MixedSlabBlockEntity.BlockStatePair pair
             ? pair
             : null;
     }

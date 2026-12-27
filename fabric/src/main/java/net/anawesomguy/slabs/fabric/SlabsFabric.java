@@ -2,7 +2,7 @@ package net.anawesomguy.slabs.fabric;
 
 import net.anawesomguy.slabs.LoaderUtil;
 import net.anawesomguy.slabs.Slabs;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.network.BlockBreakEffectsClientboundPayload;
 import net.anawesomguy.slabs.network.TargetSlabHalfClientboundPayload;
 import net.anawesomguy.slabs.network.TargetSlabHalfServerboundPayload;
@@ -54,7 +54,7 @@ public final class SlabsFabric implements ModInitializer {
             if (includeData) // components are added for me in ServerGamePacketListenerImpl#handlePickItemFromBlock
                 return SlabsObjects.MIXED_SLAB_BLOCK_ITEM.getDefaultInstance();
 
-            if (player.level().getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab) {
+            if (player.level().getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
                 // can't use the player game mode extension thing because that is only updated on block left click
                 Boolean topHalf = Slabs.lookingAtTopHalf(player);
                 if (topHalf != null)

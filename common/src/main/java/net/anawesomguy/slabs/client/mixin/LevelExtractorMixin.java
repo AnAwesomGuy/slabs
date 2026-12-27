@@ -8,7 +8,7 @@ import it.unimi.dsi.fastutil.BidirectionalIterator;
 import it.unimi.dsi.fastutil.objects.ObjectSortedSet;
 import net.anawesomguy.slabs.LoaderUtil;
 import net.anawesomguy.slabs.Slabs;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.impl.TargetedBlockDestructionProgress;
 import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -56,8 +56,8 @@ abstract class LevelExtractorMixin {
         if (!original.is(SlabsObjects.MIXED_SLAB_BLOCK)
             || !(progresses.last() instanceof TargetedBlockDestructionProgress progress))
             return original;
-        CommonMixedSlabBlockEntity.BlockStatePair mixedSlab = LoaderUtil.instance()
-                                                                        .getMixedSlabData(this.level, pos);
+        MixedSlabBlockEntity.BlockStatePair mixedSlab = LoaderUtil.instance()
+                                                                  .getMixedSlabData(this.level, pos);
         if (mixedSlab == null)
             return original;
 
@@ -106,7 +106,7 @@ abstract class LevelExtractorMixin {
     @WrapOperation(method = "extractBlockOutline", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;getShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;"))
     private VoxelShape changeShapeForMixedSlabs(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context, Operation<VoxelShape> original, @Local BlockHitResult hitResult) {
         if (state.is(SlabsObjects.MIXED_SLAB_BLOCK)) {
-            CommonMixedSlabBlockEntity.BlockStatePair mixedSlab = LoaderUtil.instance().getMixedSlabData(level, pos);
+            MixedSlabBlockEntity.BlockStatePair mixedSlab = LoaderUtil.instance().getMixedSlabData(level, pos);
             if (mixedSlab != null)
                 state = Slabs.lookingAtTopHalf(hitResult, pos) ?
                     mixedSlab.top() :

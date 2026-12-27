@@ -30,7 +30,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 // implemented on Neo in NeoMixedSlabBlockEntity, Fabric just uses this class directly (getRenderData)
-public /*abstract*/ class CommonMixedSlabBlockEntity extends BlockEntity {
+public /*abstract*/ class MixedSlabBlockEntity extends BlockEntity {
     public static boolean isSimpleSlabBlock(Block block) {
         return block.getClass() == SlabBlock.class;
     }
@@ -49,7 +49,7 @@ public /*abstract*/ class CommonMixedSlabBlockEntity extends BlockEntity {
     @NotNull
     protected BlockState bottomState = Blocks.AIR.defaultBlockState();
 
-    public CommonMixedSlabBlockEntity(BlockPos worldPosition, BlockState blockState) {
+    public MixedSlabBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(SlabsObjects.MIXED_SLAB_BLOCK_TYPE, worldPosition, blockState);
     }
 

@@ -3,7 +3,7 @@ package net.anawesomguy.slabs.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,8 +32,8 @@ abstract class BlockItemMixin {
         BlockState oldState = level.getBlockState(pos);
         boolean result = original.call(level, pos, newState, flags);
         if (!result ||
-            !CommonMixedSlabBlockEntity.isSimpleSlabBlock(oldState.getBlock()) ||
-            !(level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab))
+            !MixedSlabBlockEntity.isSimpleSlabBlock(oldState.getBlock()) ||
+            !(level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab))
             return result;
 
         SlabType type = oldState.getValue(SlabBlock.TYPE);
@@ -55,7 +55,7 @@ abstract class BlockItemMixin {
     )
     private BlockState correctStateForSounds(BlockState placedState, @Local(ordinal = 1) BlockPlaceContext updatedPlaceContext, @Local BlockPos blockPos) {
         if (placedState.is(SlabsObjects.MIXED_SLAB_BLOCK)
-            && CommonMixedSlabBlockEntity.isSimpleSlabBlock(this.getBlock())) {
+            && MixedSlabBlockEntity.isSimpleSlabBlock(this.getBlock())) {
             Direction clickedFace = updatedPlaceContext.getClickedFace();
             if (clickedFace != Direction.DOWN
                 && (clickedFace == Direction.UP || (updatedPlaceContext.getClickLocation().y - blockPos.getY()) <= 0.5)) {

@@ -2,7 +2,7 @@ package net.anawesomguy.slabs.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -20,15 +20,15 @@ abstract class SlabBlockMixin {
     private boolean canStackDifferentSlabs(boolean original, BlockState state, BlockPlaceContext context,
                                            @Local ItemStack itemStack) {
         return original || // modifies the itemStack.is(this.asItem()) to be true if both items are simple slabs
-            CommonMixedSlabBlockEntity.isSimpleSlabBlock(state.getBlock())
+            MixedSlabBlockEntity.isSimpleSlabBlock(state.getBlock())
                 && itemStack.getItem() instanceof BlockItem blockItem
-                && CommonMixedSlabBlockEntity.isSimpleSlabBlock(blockItem.getBlock());
+                && MixedSlabBlockEntity.isSimpleSlabBlock(blockItem.getBlock());
     }
 
     @Inject(method = "getStateForPlacement", at = @At(value = "INVOKE", ordinal = 1, target = "Lnet/minecraft/world/item/context/BlockPlaceContext;getLevel()Lnet/minecraft/world/level/Level;"), cancellable = true)
     private void changeStateForStack(BlockPlaceContext context, CallbackInfoReturnable<BlockState> cir,
                                      @Local BlockState replacedBlockState) {
-        if (CommonMixedSlabBlockEntity.isSimpleSlabBlock(replacedBlockState.getBlock())) {
+        if (MixedSlabBlockEntity.isSimpleSlabBlock(replacedBlockState.getBlock())) {
             cir.setReturnValue(SlabsObjects.MIXED_SLAB_BLOCK.defaultBlockState());
         }
     }

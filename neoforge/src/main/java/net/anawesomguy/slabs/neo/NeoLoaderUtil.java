@@ -1,7 +1,7 @@
 package net.anawesomguy.slabs.neo;
 
 import net.anawesomguy.slabs.LoaderUtil;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.block.MixedSlabBlock;
 import net.anawesomguy.slabs.neo.block.NeoMixedSlabBlock;
 import net.anawesomguy.slabs.neo.block.NeoMixedSlabBlockEntity;
@@ -23,7 +23,7 @@ public final class NeoLoaderUtil extends LoaderUtil {
     }
 
     @Override
-    public CommonMixedSlabBlockEntity createMixedSlabBlockEntity(BlockPos pos, BlockState state) {
+    public MixedSlabBlockEntity createMixedSlabBlockEntity(BlockPos pos, BlockState state) {
         return new NeoMixedSlabBlockEntity(pos, state);
     }
 
@@ -36,7 +36,7 @@ public final class NeoLoaderUtil extends LoaderUtil {
 
     @Override
     @Nullable
-    public CommonMixedSlabBlockEntity.BlockStatePair getMixedSlabData(BlockGetter level, BlockPos pos) {
+    public MixedSlabBlockEntity.BlockStatePair getMixedSlabData(BlockGetter level, BlockPos pos) {
         return level.getModelData(pos).get(NeoMixedSlabBlockEntity.MODEL_DATA_KEY);
     }
 

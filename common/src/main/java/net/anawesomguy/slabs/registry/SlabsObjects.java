@@ -2,7 +2,7 @@ package net.anawesomguy.slabs.registry;
 
 import net.anawesomguy.slabs.LoaderUtil;
 import net.anawesomguy.slabs.Slabs;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.block.MixedSlabBlock;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
@@ -22,7 +22,7 @@ public interface SlabsObjects {
                                                .noLootTable()
                                                .setId(ResourceKey.create(Registries.BLOCK, Slabs.MIXED_SLAB_ID)));
 
-    BlockEntityType<CommonMixedSlabBlockEntity> MIXED_SLAB_BLOCK_TYPE =
+    BlockEntityType<MixedSlabBlockEntity> MIXED_SLAB_BLOCK_TYPE =
         new BlockEntityType<>(LoaderUtil.instance()::createMixedSlabBlockEntity, Set.of(MIXED_SLAB_BLOCK));
 
     // not in any creative mode tab or anything, get it only by shift middle-clicking a mixed slab block
@@ -32,10 +32,10 @@ public interface SlabsObjects {
     );
 
     //TODO tooltips! (ItemTooltipCallback on Fabric and ItemTooltipEvent on Neo)
-    DataComponentType<CommonMixedSlabBlockEntity.BlockStatePair> MIXED_SLAB_DATA =
-        DataComponentType.<CommonMixedSlabBlockEntity.BlockStatePair>builder()
-                         .persistent(CommonMixedSlabBlockEntity.BlockStatePair.CODEC)
-                         .networkSynchronized(CommonMixedSlabBlockEntity.BlockStatePair.STREAM_CODEC)
+    DataComponentType<MixedSlabBlockEntity.BlockStatePair> MIXED_SLAB_DATA =
+        DataComponentType.<MixedSlabBlockEntity.BlockStatePair>builder()
+                         .persistent(MixedSlabBlockEntity.BlockStatePair.CODEC)
+                         .networkSynchronized(MixedSlabBlockEntity.BlockStatePair.STREAM_CODEC)
             .cacheEncoding()
                          .build();
 }

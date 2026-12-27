@@ -1,7 +1,7 @@
 package net.anawesomguy.slabs.client.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.client.SidedUtilClient;
 import net.anawesomguy.slabs.impl.PlayerGameModeExtension;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -49,7 +49,7 @@ abstract class MultiPlayerGameModeMixin implements PlayerGameModeExtension {
 
     @WrapWithCondition(method = "lambda$startDestroyBlock$1", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;addBreakingBlockEffects(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Z)V"))
     private boolean changeBreakingBlockEffectsState(ClientLevel level, BlockPos pos, Direction direction, boolean playSound) {
-        if (!(level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab))
+        if (!(level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab))
             return true; // we don't care
 
         SidedUtilClient.addBreakingBlockEffects(level,

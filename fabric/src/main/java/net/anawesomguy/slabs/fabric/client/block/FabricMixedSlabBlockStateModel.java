@@ -2,7 +2,7 @@ package net.anawesomguy.slabs.fabric.client.block;
 
 import com.mojang.serialization.MapCodec;
 import net.anawesomguy.slabs.LoaderUtil;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.client.block.CommonMixedSlabBlockStateModel;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter;
@@ -27,7 +27,7 @@ public class FabricMixedSlabBlockStateModel extends CommonMixedSlabBlockStateMod
 
     @Override
     public void emitQuads(QuadEmitter emitter, BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, Predicate<@Nullable Direction> cullTest) {
-        CommonMixedSlabBlockEntity.BlockStatePair modelData = LoaderUtil.instance().getMixedSlabData(level, pos);
+        MixedSlabBlockEntity.BlockStatePair modelData = LoaderUtil.instance().getMixedSlabData(level, pos);
         if (modelData == null) {
             this.missingModel.emitQuads(emitter, cullTest);
             return;
@@ -44,7 +44,7 @@ public class FabricMixedSlabBlockStateModel extends CommonMixedSlabBlockStateMod
 
     @Override
     public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
-        CommonMixedSlabBlockEntity.BlockStatePair modelData = LoaderUtil.instance().getMixedSlabData(level, pos);
+        MixedSlabBlockEntity.BlockStatePair modelData = LoaderUtil.instance().getMixedSlabData(level, pos);
         if (modelData == null)
             return this.missingModel.particleMaterial();
         return this.getBlockStateModels().get(modelData.top()).particleMaterial(level, pos, state);
@@ -53,7 +53,7 @@ public class FabricMixedSlabBlockStateModel extends CommonMixedSlabBlockStateMod
     @Override
     @BakedQuad.MaterialFlags
     public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
-        CommonMixedSlabBlockEntity.BlockStatePair modelData = LoaderUtil.instance().getMixedSlabData(level, pos);
+        MixedSlabBlockEntity.BlockStatePair modelData = LoaderUtil.instance().getMixedSlabData(level, pos);
         if (modelData == null)
             return 0;
         BlockStateModelSet models = this.getBlockStateModels();

@@ -73,7 +73,7 @@ public class MixedSlabBlock extends Block implements EntityBlock {
 
         PlayerGameModeExtension data = SidedUtil.instance().getGameModeExtension(player);
         if (data != null)
-            if (level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab) {
+            if (level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
                 return (data.slabs$isMiningSlabTopHalf() ?
                     mixedSlab.getTopState() :
                     mixedSlab.getBottomState()
@@ -88,7 +88,7 @@ public class MixedSlabBlock extends Block implements EntityBlock {
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         PlayerGameModeExtension data = SidedUtil.instance().getGameModeExtension(player);
         if (data != null)
-            if (level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab) {
+            if (level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
                 boolean top = data.slabs$isMiningSlabTopHalf();
                 // mixedSlab.finalTargetingTopHalf = top;
                 state = (top ? mixedSlab.getTopState() : mixedSlab.getBottomState());
@@ -101,7 +101,7 @@ public class MixedSlabBlock extends Block implements EntityBlock {
 
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof CommonMixedSlabBlockEntity slab) {
+        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MixedSlabBlockEntity slab) {
             Entity breaker = params.getOptionalParameter(LootContextParams.THIS_ENTITY);
             if (breaker instanceof LivingEntity) {
                 Boolean topHalf = breaker instanceof ServerPlayer player ?
@@ -150,7 +150,7 @@ public class MixedSlabBlock extends Block implements EntityBlock {
     @SuppressWarnings({"unchecked", "RedundantCast"})
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l, BlockState blockState, BlockEntityType<T> type) {
         return type == SlabsObjects.MIXED_SLAB_BLOCK_TYPE ?
-            (BlockEntityTicker<T>)(BlockEntityTicker<CommonMixedSlabBlockEntity>)
+            (BlockEntityTicker<T>)(BlockEntityTicker<MixedSlabBlockEntity>)
                 (level, pos, _, entity) -> entity.tick(level, pos) :
             null;
     }

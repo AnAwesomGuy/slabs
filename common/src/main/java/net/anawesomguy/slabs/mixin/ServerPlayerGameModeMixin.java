@@ -1,7 +1,7 @@
 package net.anawesomguy.slabs.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.impl.PlayerGameModeExtension;
 import net.anawesomguy.slabs.network.BlockBreakEffectsClientboundPayload;
 import net.minecraft.core.BlockPos;
@@ -41,7 +41,7 @@ abstract class ServerPlayerGameModeMixin implements PlayerGameModeExtension {
 
     @WrapWithCondition(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;levelEvent(Lnet/minecraft/world/entity/Entity;ILnet/minecraft/core/BlockPos;I)V"))
     private boolean changeBreakingBlockEffectsState(ServerLevel level, Entity source, int type, BlockPos pos, int data) {
-        if (!(level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab))
+        if (!(level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab))
             return true; // we don't care
 
         level.getServer()

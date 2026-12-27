@@ -1,6 +1,6 @@
 package net.anawesomguy.slabs;
 
-import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.block.MixedSlabBlock;
 import net.anawesomguy.slabs.network.TargetSlabHalfServerboundPayload;
 import net.minecraft.core.BlockPos;
@@ -32,7 +32,7 @@ public abstract class LoaderUtil {
         return new MixedSlabBlock(properties);
     }
 
-    public abstract CommonMixedSlabBlockEntity createMixedSlabBlockEntity(BlockPos pos, BlockState state);
+    public abstract MixedSlabBlockEntity createMixedSlabBlockEntity(BlockPos pos, BlockState state);
 
     public abstract void sendPayloadToTracking(ServerLevel level, ChunkPos chunkPos, CustomPacketPayload payload);
 
@@ -50,7 +50,7 @@ public abstract class LoaderUtil {
 
     @Contract(pure = true)
     @Nullable
-    public abstract CommonMixedSlabBlockEntity.BlockStatePair getMixedSlabData(BlockGetter level, BlockPos pos);
+    public abstract MixedSlabBlockEntity.BlockStatePair getMixedSlabData(BlockGetter level, BlockPos pos);
 
     public abstract void sendPayloadToServer(CustomPacketPayload payload);
 
