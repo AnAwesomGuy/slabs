@@ -1,7 +1,6 @@
 package net.anawesomguy.slabs.client.mixin;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
-import net.anawesomguy.slabs.LoaderUtil;
 import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
 import net.anawesomguy.slabs.client.SidedUtilClient;
 import net.anawesomguy.slabs.impl.PlayerGameModeExtension;
@@ -21,14 +20,14 @@ abstract class MultiPlayerGameModeMixin implements PlayerGameModeExtension {
     @Unique
     private boolean slabs$miningSlabTopHalf;
     @Unique
-    private boolean slabs$processedChange = true;
+    private boolean slabs$changed = true;
 
     @Override
     public void slabs$setMiningSlabTopHalf(boolean topHalf) {
         if (topHalf != this.slabs$miningSlabTopHalf) {
             this.slabs$miningSlabTopHalf = topHalf;
-            this.slabs$processedChange = false;
-            LoaderUtil.sendTargetSlabHalfPayload(topHalf);
+            this.slabs$changed = false;
+            // LoaderUtil.sendTargetSlabHalfPayload(topHalf);
         }
     }
 
@@ -39,13 +38,13 @@ abstract class MultiPlayerGameModeMixin implements PlayerGameModeExtension {
 
     @Inject(method = "sameDestroyTarget", at = @At("HEAD"), cancellable = true)
     private void notSameDestroyTargetIfLookingAtDifferentPartOfSlab(CallbackInfoReturnable<Boolean> cir) {
-        if (!this.slabs$processedChange)
+        if (!this.slabs$changed)
             cir.setReturnValue(false);
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
     private void processChangeOnTick(CallbackInfo ci) {
-        this.slabs$processedChange = true;
+        this.slabs$changed = true;
     }
 
     @WrapWithCondition(method = "lambda$startDestroyBlock$1", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;addBreakingBlockEffects(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;Z)V"))

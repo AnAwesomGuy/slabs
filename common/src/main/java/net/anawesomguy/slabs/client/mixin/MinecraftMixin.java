@@ -1,6 +1,7 @@
 package net.anawesomguy.slabs.client.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import net.anawesomguy.slabs.LoaderUtil;
 import net.anawesomguy.slabs.Slabs;
 import net.anawesomguy.slabs.impl.PlayerGameModeExtension;
 import net.anawesomguy.slabs.registry.SlabsObjects;
@@ -17,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+// implemented on Neo with events
 @Mixin(Minecraft.class)
 abstract class MinecraftMixin {
     @Shadow
@@ -29,17 +31,22 @@ abstract class MinecraftMixin {
 
     @Inject(method = "startAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;startDestroyBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z"))
     private void injectMiningSlabHalf(CallbackInfoReturnable<Boolean> cir, @Local BlockHitResult blockHit, @Local BlockPos pos) {
-        slabs$updateMiningSlabHalf(blockHit, pos);
+        slabs$updateMiningSlabHalf(blockHit, pos, true);
     }
 
     @Inject(method = "continueAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;continueDestroyBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z"))
     private void injectMiningSlabHalf(boolean down, CallbackInfo ci, @Local BlockHitResult blockHit, @Local BlockPos pos) {
-        slabs$updateMiningSlabHalf(blockHit, pos);
+        slabs$updateMiningSlabHalf(blockHit, pos, false);
     }
 
     @Unique
-    private void slabs$updateMiningSlabHalf(BlockHitResult blockHit, BlockPos pos) {
-        if (this.level.getBlockState(pos).is(SlabsObjects.MIXED_SLAB_BLOCK))
-            ((PlayerGameModeExtension)this.gameMode).slabs$setMiningSlabTopHalf(Slabs.lookingAtTopHalf(blockHit, pos));
+    private void slabs$updateMiningSlabHalf(BlockHitResult blockHit, BlockPos pos, boolean forceSync) {
+        if (this.level.getBlockState(pos).is(SlabsObjects.MIXED_SLAB_BLOCK)) {
+            boolean topHalf = Slabs.lookingAtTopHalf(blockHit, pos);
+            PlayerGameModeExtension gameModeExtension = ((PlayerGameModeExtension)this.gameMode);
+            if (forceSync || topHalf != gameModeExtension.slabs$isMiningSlabTopHalf())
+                LoaderUtil.sendTargetSlabHalfPayload(topHalf); // send packet if forced or if it changed
+            gameModeExtension.slabs$setMiningSlabTopHalf(topHalf);
+        }
     }
 }

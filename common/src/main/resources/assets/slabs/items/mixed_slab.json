@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "special",
+    "base": "block/block",
+    "model": {
+      "type": "slabs:mixed_slab"
+    }
+  }
+}

@@ -24,13 +24,13 @@ abstract class ServerPlayerGameModeMixin implements PlayerGameModeExtension {
     @Unique
     private boolean slabs$miningSlabTopHalf;
     // @Unique
-    // private boolean slabs$processedChange = true;
+    // private boolean slabs$changed = true;
 
     @Override
     public void slabs$setMiningSlabTopHalf(boolean topHalf) {
         // if (this.slabs$miningSlabTopHalf != topHalf) {
-        this.slabs$miningSlabTopHalf = topHalf;
-        //     this.slabs$processedChange = false;
+            this.slabs$miningSlabTopHalf = topHalf;
+        //     this.slabs$changed = false;
         // }
     }
 

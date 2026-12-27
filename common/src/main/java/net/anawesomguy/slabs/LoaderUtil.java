@@ -52,11 +52,11 @@ public abstract class LoaderUtil {
     @Nullable
     public abstract CommonMixedSlabBlockEntity.BlockStatePair getMixedSlabData(BlockGetter level, BlockPos pos);
 
-    public abstract void sendPayload(CustomPacketPayload payload);
+    public abstract void sendPayloadToServer(CustomPacketPayload payload);
 
     // STATIC HELPERS //
 
     public static void sendTargetSlabHalfPayload(boolean topHalf) {
-        LoaderUtil.instance().sendPayload(new TargetSlabHalfServerboundPayload(topHalf));
+        LoaderUtil.instance().sendPayloadToServer(new TargetSlabHalfServerboundPayload(topHalf));
     }
 }

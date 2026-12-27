@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -30,8 +31,9 @@ import org.jspecify.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-// see NeoMixedSlabBlock
+/// @see net.anawesomguy.slabs.neo.block.NeoMixedSlabBlock
 public class MixedSlabBlock extends Block implements EntityBlock {
+    //TODO support non-basic slabs (like weathering copper slabs, would require random ticking) (block entities out of scope for now)
     //TODO make explosions affect the top and bottom of slabs independently
     //TODO proper explosion resistances
 
@@ -97,23 +99,6 @@ public class MixedSlabBlock extends Block implements EntityBlock {
         return super.playerWillDestroy(level, pos, state, player);
     }
 
-    // check *PlayerGameModeMixin instead
-    // @Override
-    // public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack destroyedWith) {
-    //     if (blockEntity instanceof CommonMixedSlabBlockEntity mixedSlab) {
-    //         if (((PlayerGameModeExtension)player.gameMode).slabs$isMiningSlabTopHalf()) {
-    //             state = mixedSlab.getTopState();
-    //             // replace with bottom cuz the top was mined
-    //             level.setBlock(pos, mixedSlab.getBottomState(), Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS);
-    //         } else {
-    //             state = mixedSlab.getBottomState();
-    //             // replace with top cuz the bottom was mined
-    //             level.setBlock(pos, mixedSlab.getTopState(), Block.UPDATE_CLIENTS | Block.UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS);
-    //         }
-    //     }
-    //     super.playerDestroy(level, player, pos, state, blockEntity, destroyedWith);
-    // }
-
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof CommonMixedSlabBlockEntity slab) {
@@ -152,6 +137,13 @@ public class MixedSlabBlock extends Block implements EntityBlock {
         }
 
         return super.getDrops(state, params);
+    }
+
+    // implemented loader-side (an event on Fabric and IBlockExtension on Neo) because we need the player context for it to work
+    // vanilla already adds the data component for me
+    @Override
+    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+        return includeData ? super.getCloneItemStack(level, pos, state, false) : ItemStack.EMPTY;
     }
 
     @Override

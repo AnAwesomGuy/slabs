@@ -41,7 +41,7 @@ public final class NeoLoaderUtil extends LoaderUtil {
     }
 
     @Override
-    public void sendPayload(CustomPacketPayload payload) {
+    public void sendPayloadToServer(CustomPacketPayload payload) {
         ClientPacketDistributor.sendToServer(payload);
     }
 }

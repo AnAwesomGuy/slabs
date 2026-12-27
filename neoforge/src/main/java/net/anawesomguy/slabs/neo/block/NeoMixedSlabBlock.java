@@ -5,6 +5,7 @@ import net.anawesomguy.slabs.Slabs;
 import net.anawesomguy.slabs.block.CommonMixedSlabBlockEntity;
 import net.anawesomguy.slabs.block.MixedSlabBlock;
 import net.anawesomguy.slabs.impl.PlayerGameModeExtension;
+import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
@@ -41,8 +42,12 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
             super.getLightEmission(state, level, pos);
     }
 
+    // implemented on Fabric with PlayerPickItemEvents.BLOCK
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        if (includeData) // components are added for me in ServerGamePacketListenerImpl#handlePickItemFromBlock
+            return SlabsObjects.MIXED_SLAB_BLOCK_ITEM.getDefaultInstance();
+
         if (level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab) {
             // can't use the player game mode extension thing because that is only updated on block left click
             Boolean topHalf = Slabs.lookingAtTopHalf(player);
@@ -50,19 +55,21 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
                 return (topHalf ?
                     mixedSlab.getTopState() :
                     mixedSlab.getBottomState()
-                ).getCloneItemStack(pos, level, includeData, player);
+                ).getCloneItemStack(pos, level, false, player);
         } else
             Slabs.LOGGER.warn("getCloneItemStack: Strange block entity at [{}]", pos.toShortString());
 
         return ItemStack.EMPTY;
     }
 
-    /*// @Override
+    /*
+    // @Override
     public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
         return level.getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab ?
             mixedSlab.getTopState().getSoundType() :
             state.getSoundType();
-    }*/
+    }
+    */
 
     @Override
     public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {

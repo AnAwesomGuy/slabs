@@ -2,7 +2,6 @@ package net.anawesomguy.slabs.client.block;
 
 import com.mojang.serialization.MapCodec;
 import net.anawesomguy.slabs.LoaderUtil;
-import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.BlockStateModelSet;
@@ -29,11 +28,12 @@ public abstract class CommonMixedSlabBlockStateModel implements BlockStateModel 
         this.missingModel = baker.missingBlockModelPart();
     }
 
+    // BAD VANILLA METHODS because we don't have any context about the block in these methods so they just return a default value //
+
     @SuppressWarnings("deprecation")
     @Override
     public Material.Baked particleMaterial() {
-        return particleMaterial(BlockAndTintGetter.EMPTY, BlockPos.ZERO,
-                                SlabsObjects.MIXED_SLAB_BLOCK.defaultBlockState());
+        return missingModel.particleMaterial();
     }
 
     @SuppressWarnings("deprecation")
@@ -49,9 +49,10 @@ public abstract class CommonMixedSlabBlockStateModel implements BlockStateModel 
         output.add(this.missingModel);
     }
 
-    // these methods exist in both NeoForge's BlockStateModelExtension AND Fabric's FabricBlockStateModel
+    // these methods exist in both NeoForge's BlockStateModelExtension AND Fabric's FabricBlockStateModel //
 
     // @Override
+    @SuppressWarnings({"unused", "MethodMayBeStatic"})
     public Object createGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random) {
         return LoaderUtil.instance().getMixedSlabData(level, pos);
     }
@@ -65,6 +66,7 @@ public abstract class CommonMixedSlabBlockStateModel implements BlockStateModel 
     // @Override // for fabric, neoforge version has no RandomSource
     // public int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random);
 
+    // defers the getBlockStateModelSet because when this is constructed, the model manager doesn't exist yet
     protected final BlockStateModelSet getBlockStateModels() {
         if (this.blockStateModels == null)
             this.blockStateModels = Minecraft.getInstance().getModelManager().getBlockStateModelSet();

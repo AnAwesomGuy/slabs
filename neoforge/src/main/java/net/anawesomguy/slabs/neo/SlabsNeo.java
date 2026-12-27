@@ -21,19 +21,19 @@ public final class SlabsNeo {
     public SlabsNeo(IEventBus bus, Dist dist) {
         LoaderUtil.setInstance(new NeoLoaderUtil());
 
+        // client initalizer
         if (dist.isClient())
             SlabsClientNeo.onClientInitialize(bus);
 
+        // register objects
         bus.addListener((RegisterEvent event) -> {
-            event.register(Registries.BLOCK, helper -> {
-                helper.register(Slabs.MIXED_SLAB_ID, SlabsObjects.MIXED_SLAB_BLOCK);
-            });
-            event.register(Registries.BLOCK_ENTITY_TYPE, helper -> {
-                helper.register(Slabs.MIXED_SLAB_ID, SlabsObjects.MIXED_SLAB_BLOCK_TYPE);
-            });
+            event.register(Registries.BLOCK, Slabs.MIXED_SLAB_ID, () -> SlabsObjects.MIXED_SLAB_BLOCK);
+            event.register(Registries.BLOCK_ENTITY_TYPE, Slabs.MIXED_SLAB_ID, () -> SlabsObjects.MIXED_SLAB_BLOCK_TYPE);
+            event.register(Registries.ITEM, Slabs.MIXED_SLAB_ID, () -> SlabsObjects.MIXED_SLAB_BLOCK_ITEM);
+            event.register(Registries.DATA_COMPONENT_TYPE, Slabs.MIXED_SLAB_ID, () -> SlabsObjects.MIXED_SLAB_DATA);
         });
 
-
+        // networking registration
         bus.addListener((RegisterPayloadHandlersEvent event) -> {
             event.registrar(TargetSlabHalfServerboundPayload.VERSION)
                  .playToServer(

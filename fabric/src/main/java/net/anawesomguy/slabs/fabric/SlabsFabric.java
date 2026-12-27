@@ -26,6 +26,8 @@ public final class SlabsFabric implements ModInitializer {
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
                           Slabs.MIXED_SLAB_ID,
                           SlabsObjects.MIXED_SLAB_BLOCK_TYPE);
+        Registry.register(BuiltInRegistries.ITEM, Slabs.MIXED_SLAB_ID, SlabsObjects.MIXED_SLAB_BLOCK_ITEM);
+        Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Slabs.MIXED_SLAB_ID, SlabsObjects.MIXED_SLAB_DATA);
 
         // NETWORKING REGISTRATION //
 
@@ -44,9 +46,13 @@ public final class SlabsFabric implements ModInitializer {
 
         // EVENTS //
 
+        // implemented in Neo on NeoMixedSlabBlock#getCloneItemStack
         PlayerPickItemEvents.BLOCK.register((player, pos, state, includeData) -> {
             if (!state.is(SlabsObjects.MIXED_SLAB_BLOCK))
                 return null; // pass, we don't care
+
+            if (includeData) // components are added for me in ServerGamePacketListenerImpl#handlePickItemFromBlock
+                return SlabsObjects.MIXED_SLAB_BLOCK_ITEM.getDefaultInstance();
 
             if (player.level().getBlockEntity(pos) instanceof CommonMixedSlabBlockEntity mixedSlab) {
                 // can't use the player game mode extension thing because that is only updated on block left click
@@ -55,7 +61,7 @@ public final class SlabsFabric implements ModInitializer {
                     return (topHalf ?
                         mixedSlab.getTopState() :
                         mixedSlab.getBottomState()
-                    ).getCloneItemStack(player.level(), pos, includeData);
+                    ).getCloneItemStack(player.level(), pos, false);
             } else
                 Slabs.LOGGER.warn("PlayerPickItemEvents.BLOCK: Strange block entity at [{}]", pos.toShortString());
 
