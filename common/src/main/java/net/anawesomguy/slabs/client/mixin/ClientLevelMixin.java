@@ -22,6 +22,9 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ClientLevel.class)
 abstract class ClientLevelMixin extends Level implements ClientLevelAccessor {
+    @Unique // this map should always have a size around like 0
+    private final Int2BooleanMap slabs$destroyingSlabHalfById = new Int2BooleanArrayMap(16);
+
     @Shadow
     @Final
     private Minecraft minecraft;
@@ -37,9 +40,6 @@ abstract class ClientLevelMixin extends Level implements ClientLevelAccessor {
     @Shadow
     protected abstract void playBreakingSound(BlockPos pos, BlockState blockState);
 
-    @Unique // this map should always have a size around like 0
-    private final Int2BooleanMap slabs$destroyingSlabHalfById = new Int2BooleanArrayMap(16);
-
     @ModifyExpressionValue(method = "destroyBlockProgress", at = @At(value = "NEW", target = "(ILnet/minecraft/core/BlockPos;)Lnet/minecraft/server/level/BlockDestructionProgress;"))
     private BlockDestructionProgress modifyDestructionProgressForMixedSlabs(BlockDestructionProgress original, @Local(argsOnly = true, ordinal = 0) int id) {
         if (slabs$destroyingSlabHalfById.containsKey(id))
@@ -48,7 +48,7 @@ abstract class ClientLevelMixin extends Level implements ClientLevelAccessor {
                                                         slabs$destroyingSlabHalfById.remove(id));
         if (this.getEntity(id) == this.minecraft.player)
             // gameMode can only be null if player is null
-            //noinspection DataFlowIssue
+            // noinspection DataFlowIssue
             return new TargetedBlockDestructionProgress(original.getId(),
                                                         original.getPos(),
                                                         ((PlayerGameModeExtension)this.minecraft.gameMode).slabs$isMiningSlabTopHalf());

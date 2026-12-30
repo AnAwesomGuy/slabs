@@ -3,9 +3,8 @@ package net.anawesomguy.slabs.fabric.client;
 import net.anawesomguy.slabs.SidedUtil;
 import net.anawesomguy.slabs.Slabs;
 import net.anawesomguy.slabs.client.SidedUtilClient;
-import net.anawesomguy.slabs.client.item.MixedSlabSpecialRenderer;
 import net.anawesomguy.slabs.client.impl.ClientLevelAccessor;
-import net.anawesomguy.slabs.client.item.MixedSlabItemModel;
+import net.anawesomguy.slabs.client.item.MixedSlabSpecialRenderer;
 import net.anawesomguy.slabs.fabric.client.block.FabricMixedSlabBlockStateModel;
 import net.anawesomguy.slabs.network.BlockBreakEffectsClientboundPayload;
 import net.anawesomguy.slabs.network.TargetSlabHalfClientboundPayload;
@@ -24,12 +23,12 @@ public final class SlabsClientFabric implements ClientModInitializer {
         SidedUtil.setInstance(new SidedUtilClient());
 
         CustomUnbakedBlockStateModel.register(Slabs.MIXED_SLAB_ID, FabricMixedSlabBlockStateModel.Unbaked.CODEC);
+        // currently unused
+        // Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE,
+        //                   Slabs.MIXED_SLAB_ID, MixedSlabItemModel.Unbaked.CODEC);
         Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                           Slabs.MIXED_SLAB_ID,
                           MixedSlabSpecialRenderer.Unbaked.CODEC);
-        Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE,
-                          Slabs.MIXED_SLAB_ID,
-                          MixedSlabItemModel.Unbaked.CODEC);
 
         ItemComponentTooltipProviderRegistry.addLast(SlabsObjects.MIXED_SLAB_DATA);
 

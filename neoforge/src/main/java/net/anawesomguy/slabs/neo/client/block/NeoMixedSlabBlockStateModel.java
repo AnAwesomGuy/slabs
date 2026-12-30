@@ -31,7 +31,7 @@ public class NeoMixedSlabBlockStateModel extends CommonMixedSlabBlockStateModel 
             return;
         }
 
-        //TODO somehow cull the bottom face of the top slab and the top face of the bottom slab (Fabric can do this with a cull test but there isn't anything for Neo)
+        // TODO somehow cull the bottom face of the top slab and the top face of the bottom slab (Fabric can do this with a cull test but there isn't anything for Neo)
         BlockStateModelSet models = this.getBlockStateModels();
         models.get(modelData.top()).collectParts(level, pos, state, random, output);
         models.get(modelData.bottom()).collectParts(level, pos, state, random, output);

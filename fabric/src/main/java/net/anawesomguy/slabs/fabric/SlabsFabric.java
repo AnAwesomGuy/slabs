@@ -48,7 +48,8 @@ public final class SlabsFabric implements ModInitializer {
 
         // implemented in Neo on NeoMixedSlabBlock#getCloneItemStack
         PlayerPickItemEvents.BLOCK.register((player, pos, state, includeData) -> {
-            if (includeData || !state.is(SlabsObjects.MIXED_SLAB_BLOCK)) // if includeData, pass through to the method on MixedSlabBlock
+            // if includeData, pass through to the method on MixedSlabBlock
+            if (includeData || !state.is(SlabsObjects.MIXED_SLAB_BLOCK))
                 return null; // pass, we don't care
 
             if (player.level().getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {

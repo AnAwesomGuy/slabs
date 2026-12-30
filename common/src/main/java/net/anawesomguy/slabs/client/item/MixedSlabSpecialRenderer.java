@@ -18,16 +18,16 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
-import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
 // for the BlockItem
-//TODO make one that uses loader-specific rendering APIs for better compatability (very low priority cuz this already works!!!)
+// TODO make one that uses loader-specific rendering APIs for better compatability (very low priority cuz this already works!!!)
 public class MixedSlabSpecialRenderer implements SpecialModelRenderer<MixedSlabBlockEntity.BlockStatePair> {
     @SuppressWarnings("deprecation")
     protected final RandomSource random = RandomSource.createThreadSafe();

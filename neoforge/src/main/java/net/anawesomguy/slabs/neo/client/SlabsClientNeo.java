@@ -4,7 +4,6 @@ import net.anawesomguy.slabs.SidedUtil;
 import net.anawesomguy.slabs.Slabs;
 import net.anawesomguy.slabs.client.SidedUtilClient;
 import net.anawesomguy.slabs.client.impl.ClientLevelAccessor;
-import net.anawesomguy.slabs.client.item.MixedSlabItemModel;
 import net.anawesomguy.slabs.client.item.MixedSlabSpecialRenderer;
 import net.anawesomguy.slabs.neo.client.block.NeoMixedSlabBlockStateModel;
 import net.anawesomguy.slabs.network.BlockBreakEffectsClientboundPayload;
@@ -34,9 +33,9 @@ public final class SlabsClientNeo {
             event.register(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE,
                            Slabs.MIXED_SLAB_ID,
                            () -> NeoMixedSlabBlockStateModel.Unbaked.CODEC);
-            event.register(ClientRegistries.ITEM_MODEL_TYPE,
-                           Slabs.MIXED_SLAB_ID,
-                           () -> MixedSlabItemModel.Unbaked.CODEC);
+            // currently unused
+            // event.register(ClientRegistries.ITEM_MODEL_TYPE,
+            //                Slabs.MIXED_SLAB_ID, () -> MixedSlabItemModel.Unbaked.CODEC);
             event.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE,
                            Slabs.MIXED_SLAB_ID,
                            () -> MixedSlabSpecialRenderer.Unbaked.CODEC);
