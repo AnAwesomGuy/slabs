@@ -12,15 +12,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 public final class FabricLoaderUtil extends LoaderUtil {
-    @Override
-    public MixedSlabBlockEntity createMixedSlabBlockEntity(BlockPos pos, BlockState state) {
-        return new MixedSlabBlockEntity(pos, state);
-    }
-
     @Override
     public void sendPayloadToTracking(ServerLevel level, ChunkPos chunkPos, CustomPacketPayload payload) {
         Packet<?> packet = ServerPlayNetworking.createClientboundPacket(payload);

@@ -1,13 +1,13 @@
 package net.anawesomguy.slabs.block;
 
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.anawesomguy.slabs.LoaderUtil;
 import net.anawesomguy.slabs.SidedUtil;
 import net.anawesomguy.slabs.Slabs;
 import net.anawesomguy.slabs.impl.PlayerGameModeExtension;
 import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -20,30 +20,78 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /// @see net.anawesomguy.slabs.neo.block.NeoMixedSlabBlock
 public class MixedSlabBlock extends Block implements EntityBlock {
-    //TODO support non-basic slabs (like weathering copper slabs, would require random ticking) (block entities out of scope for now)
-    //TODO make explosions affect the top and bottom of slabs independently
-    //TODO proper explosion resistances
+    // highest priority first
+    // TODO proper explosion resistances
+    // TODO proper light emission on Fabric
+    // TODO make explosions affect the top and bottom of slabs independently
+    // TODO support non-basic slabs (like weathering copper slabs, would require random ticking) (block entities out of scope for now)
+    // TODO pushable by pistons
 
     public MixedSlabBlock(Properties properties) {
         super(properties);
     }
 
     @Override
-    public BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
-        return LoaderUtil.instance().createMixedSlabBlockEntity(worldPosition, blockState);
+    @NotNull
+    public MixedSlabBlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
+        return new MixedSlabBlockEntity(worldPosition, blockState);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity by, ItemStack itemStack) {
+        if (level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
+            playSounds(level, pos, by, mixedSlab);
+        }
+    }
+
+    // overridden in NeoMixedSlabBlock because Neo only needs to play the bottom slab's sound
+    protected void playSounds(Level level, BlockPos pos, @Nullable LivingEntity by, MixedSlabBlockEntity mixedSlab) {
+        BlockSoundSet topSounds = mixedSlab.getTopState().getSounds(level);
+        if (topSounds.placeSound().isPresent())
+            level.playSound(by,
+                            pos,
+                            topSounds.placeSound().get(),
+                            SoundSource.BLOCKS,
+                            (topSounds.volume() + 1.0F) / 2.0F,
+                            topSounds.pitch() * 0.8F);
+        BlockSoundSet bottomSounds = mixedSlab.getBottomState().getSounds(level);
+        if (bottomSounds.placeSound().isPresent())
+            level.playSound(by,
+                            pos,
+                            bottomSounds.placeSound().get(),
+                            SoundSource.BLOCKS,
+                            (bottomSounds.volume() + 1.0F) / 2.0F,
+                            bottomSounds.pitch() * 0.8F);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        PlayerGameModeExtension data = SidedUtil.instance().getGameModeExtension(player);
+        if (data != null)
+            if (level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
+                boolean top = data.slabs$isMiningSlabTopHalf();
+                // mixedSlab.finalTargetingTopHalf = top;
+                state = (top ? mixedSlab.getTopState() : mixedSlab.getBottomState());
+                return state.getBlock().playerWillDestroy(level, pos, state, player);
+            } else
+                Slabs.LOGGER.warn("playerWillDestroy: Strange block entity at [{}]", pos.toShortString());
+
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
@@ -82,21 +130,6 @@ public class MixedSlabBlock extends Block implements EntityBlock {
                 Slabs.LOGGER.warn("getDestroyProgress: Strange block entity at [{}]", pos.toShortString());
 
         return 0F;
-    }
-
-    @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        PlayerGameModeExtension data = SidedUtil.instance().getGameModeExtension(player);
-        if (data != null)
-            if (level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
-                boolean top = data.slabs$isMiningSlabTopHalf();
-                // mixedSlab.finalTargetingTopHalf = top;
-                state = (top ? mixedSlab.getTopState() : mixedSlab.getBottomState());
-                return state.getBlock().playerWillDestroy(level, pos, state, player);
-            } else
-                Slabs.LOGGER.warn("playerWillDestroy: Strange block entity at [{}]", pos.toShortString());
-
-        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override

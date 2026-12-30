@@ -2,13 +2,15 @@ package net.anawesomguy.slabs.neo.block;
 
 import net.anawesomguy.slabs.SidedUtil;
 import net.anawesomguy.slabs.Slabs;
-import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.block.MixedSlabBlock;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.impl.PlayerGameModeExtension;
 import net.anawesomguy.slabs.registry.SlabsObjects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -17,7 +19,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -25,6 +27,23 @@ import java.util.Optional;
 public class NeoMixedSlabBlock extends MixedSlabBlock {
     public NeoMixedSlabBlock(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public MixedSlabBlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
+        return new NeoMixedSlabBlockEntity(worldPosition, blockState);
+    }
+
+    @Override
+    protected void playSounds(Level level, BlockPos pos, @Nullable LivingEntity by, MixedSlabBlockEntity mixedSlab) {
+        BlockSoundSet bottomSounds = mixedSlab.getBottomState().getSounds(level, pos, by);
+        if (bottomSounds.placeSound().isPresent())
+            level.playSound(by,
+                            pos,
+                            bottomSounds.placeSound().get(),
+                            SoundSource.BLOCKS,
+                            (bottomSounds.volume() + 1.0F) / 2.0F,
+                            bottomSounds.pitch() * 0.8F);
     }
 
     // NEOFORGE SPECIFIC (see IBlockExtension) //

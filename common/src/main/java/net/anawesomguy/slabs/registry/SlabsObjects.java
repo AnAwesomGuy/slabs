@@ -19,11 +19,12 @@ public interface SlabsObjects {
         LoaderUtil.instance()
                   .createMixedSlabBlock( // doesn't have any properties because we're gonna be stealing them
                       BlockBehaviour.Properties.of()
-                                               .noLootTable()
+                                               .noLootTable() // implemented in #getDrops
+                                               .noSound() // implemented through mixins (BlockItemMixin, fabric.Entity,Player,LivingEntityMixin) and Neo's extensions (NeoMixedSlabBlock)
                                                .setId(ResourceKey.create(Registries.BLOCK, Slabs.MIXED_SLAB_ID)));
 
     BlockEntityType<MixedSlabBlockEntity> MIXED_SLAB_BLOCK_TYPE =
-        new BlockEntityType<>(LoaderUtil.instance()::createMixedSlabBlockEntity, Set.of(MIXED_SLAB_BLOCK));
+        new BlockEntityType<>(MIXED_SLAB_BLOCK::newBlockEntity, Set.of(MIXED_SLAB_BLOCK));
 
     // not in any creative mode tab or anything, get it only by shift middle-clicking a mixed slab block
     BlockItem MIXED_SLAB_BLOCK_ITEM = new BlockItem(
