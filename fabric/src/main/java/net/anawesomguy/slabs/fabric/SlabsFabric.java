@@ -48,11 +48,8 @@ public final class SlabsFabric implements ModInitializer {
 
         // implemented in Neo on NeoMixedSlabBlock#getCloneItemStack
         PlayerPickItemEvents.BLOCK.register((player, pos, state, includeData) -> {
-            if (!state.is(SlabsObjects.MIXED_SLAB_BLOCK))
+            if (includeData || !state.is(SlabsObjects.MIXED_SLAB_BLOCK)) // if includeData, pass through to the method on MixedSlabBlock
                 return null; // pass, we don't care
-
-            if (includeData) // components are added for me in ServerGamePacketListenerImpl#handlePickItemFromBlock
-                return SlabsObjects.MIXED_SLAB_BLOCK_ITEM.getDefaultInstance();
 
             if (player.level().getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab) {
                 // can't use the player game mode extension thing because that is only updated on block left click

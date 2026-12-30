@@ -1,3 +1,5 @@
 {
-  "block.slabs.mixed_slab": "Mixed Slab"
+  "block.slabs.mixed_slab": "Mixed Slab",
+  "block.slabs.mixed_slab.top": "Top: %s",
+  "block.slabs.mixed_slab.bottom": "Bottom: %s"
 }

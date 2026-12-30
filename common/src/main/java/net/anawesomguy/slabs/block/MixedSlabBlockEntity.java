@@ -12,10 +12,14 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -28,6 +32,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Consumer;
 
 // implemented on Neo in NeoMixedSlabBlockEntity, Fabric just uses this class directly (getRenderData)
 public /*abstract*/ class MixedSlabBlockEntity extends BlockEntity {
@@ -154,8 +160,8 @@ public /*abstract*/ class MixedSlabBlockEntity extends BlockEntity {
         return this.getBlockStateData();
     }
 
-    // used in model data for loader-side
-    public record BlockStatePair(@NotNull BlockState top, @NotNull BlockState bottom) {
+    // used in a lot of places: model render data (loader-side), data components
+    public record BlockStatePair(@NotNull BlockState top, @NotNull BlockState bottom) implements TooltipProvider {
         public static final Codec<BlockStatePair> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             SLAB_BLOCK_CODEC.fieldOf("top")
                             .xmap(block -> block.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP),
@@ -164,12 +170,19 @@ public /*abstract*/ class MixedSlabBlockEntity extends BlockEntity {
             SLAB_BLOCK_CODEC.fieldOf("bottom")
                             .xmap(Block::defaultBlockState/*.setValue(SlabBlock.TYPE, SlabType.BOTTOM)*/,
                                   BlockBehaviour.BlockStateBase::getBlock)
-                            .forGetter(BlockStatePair::top)
+                            .forGetter(BlockStatePair::bottom)
         ).apply(instance, BlockStatePair::new));
 
         public static final StreamCodec<RegistryFriendlyByteBuf, BlockStatePair> STREAM_CODEC =
             StreamCodec.composite(Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, BlockStatePair::top,
                                   Block.BLOCK_STATE_REGISTRY_STREAM_CODEC, BlockStatePair::bottom,
                                   BlockStatePair::new);
+
+        @Override
+        public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
+            consumer.accept(Component.translatable("block.slabs.mixed_slab.top", top.getBlock().getName()));
+            consumer.accept(Component.translatable("block.slabs.mixed_slab.bottom", bottom.getBlock().getName()));
+
+        }
     }
 }

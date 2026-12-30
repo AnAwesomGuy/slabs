@@ -2,8 +2,8 @@ package net.anawesomguy.slabs.registry;
 
 import net.anawesomguy.slabs.LoaderUtil;
 import net.anawesomguy.slabs.Slabs;
-import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.anawesomguy.slabs.block.MixedSlabBlock;
+import net.anawesomguy.slabs.block.MixedSlabBlockEntity;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -29,13 +29,14 @@ public interface SlabsObjects {
     BlockItem MIXED_SLAB_BLOCK_ITEM = new BlockItem(
         MIXED_SLAB_BLOCK,
         new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Slabs.MIXED_SLAB_ID))
+                             .useBlockDescriptionPrefix()
     );
 
-    //TODO tooltips! (ItemTooltipCallback on Fabric and ItemTooltipEvent on Neo)
+    // tooltips with ItemComponentTooltipProviderRegistry on Fabric and RegisterTooltipAppendersEvent on Neo
     DataComponentType<MixedSlabBlockEntity.BlockStatePair> MIXED_SLAB_DATA =
         DataComponentType.<MixedSlabBlockEntity.BlockStatePair>builder()
                          .persistent(MixedSlabBlockEntity.BlockStatePair.CODEC)
                          .networkSynchronized(MixedSlabBlockEntity.BlockStatePair.STREAM_CODEC)
-            .cacheEncoding()
+                         // .cacheEncoding()
                          .build();
 }
