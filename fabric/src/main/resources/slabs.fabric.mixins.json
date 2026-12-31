@@ -3,7 +3,9 @@
   "package": "net.anawesomguy.slabs.fabric.mixin",
   "compatibilityLevel": "JAVA_25",
   "minVersion": "0.8",
-  "mixins": ["EntityMixin", "LivingEntityMixin", "PlayerMixin", "ServerPlayerGameModeMixin"],
+  "mixins": [
+    "EntityMixin", "ExplosionDamageCalculatorMixin", "LivingEntityMixin", "PlayerMixin", "ServerPlayerGameModeMixin"
+  ],
   "client": ["client.MultiPlayerGameModeMixin"],
   "injectors": {
     "defaultRequire": 1

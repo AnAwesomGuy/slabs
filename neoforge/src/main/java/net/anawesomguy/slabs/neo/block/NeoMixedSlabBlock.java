@@ -14,6 +14,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.sounds.BlockSoundSet;
@@ -48,6 +49,16 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
 
     // NEOFORGE SPECIFIC (see IBlockExtension) //
 
+    // implemented on Fabric with ExplosionDamageCalculatorMixin
+    @Override
+    public float getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
+        return level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab
+            ? Math.max(mixedSlab.getTopState().getExplosionResistance(level, pos, explosion),
+                       mixedSlab.getBottomState().getExplosionResistance(level, pos, explosion))
+            : super.getExplosionResistance(state, level, pos, explosion);
+    }
+
+    // not implemented on Fabric right now
     @Override
     public boolean hasDynamicLightEmission(BlockState state) {
         return true;
@@ -55,10 +66,10 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
 
     @Override
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab ?
-            Math.max(mixedSlab.getTopState().getLightEmission(level, pos),
-                     mixedSlab.getBottomState().getLightEmission(level, pos)) :
-            super.getLightEmission(state, level, pos);
+        return level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab
+            ? Math.max(mixedSlab.getTopState().getLightEmission(level, pos),
+                       mixedSlab.getBottomState().getLightEmission(level, pos))
+            : super.getLightEmission(state, level, pos);
     }
 
     // implemented on Fabric with PlayerPickItemEvents.BLOCK
@@ -99,9 +110,9 @@ public class NeoMixedSlabBlock extends MixedSlabBlock {
         // only step and fall sounds are left, so we just always give the top state's sound because you step and fall on the top
 
         // for Fabric, EntityMixin deals with the step sounds and LivingEntityMixin deals with the fall sounds
-        return level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab ?
-            mixedSlab.getTopState().getSoundsKey(level, pos, entity) : // steal sounds from the top most of the time
-            super.getSounds(state, level, pos, entity);
+        return level.getBlockEntity(pos) instanceof MixedSlabBlockEntity mixedSlab
+            ? mixedSlab.getTopState().getSoundsKey(level, pos, entity) // steal sounds from the top most of the time
+            : super.getSounds(state, level, pos, entity);
     }
 
     // on Neo, #onDestroyedByPlayer is called on the state returned by #playerWillDestroy, so I need a mixin, see .neo.mixin.ServerPlayerGameModeMixin
