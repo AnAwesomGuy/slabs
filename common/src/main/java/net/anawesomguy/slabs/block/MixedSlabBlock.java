@@ -37,8 +37,8 @@ import java.util.List;
 public class MixedSlabBlock extends Block implements EntityBlock {
     // highest priority first
     // ✓ proper explosion resistances (done, but it just gets the max of the top and bottom slabs, which is pretty jank)
-    // TODO proper light emission on Fabric
     // TODO make explosions affect the top and bottom of slabs independently
+    // TODO proper light emission on Fabric
     // TODO support non-basic slabs (like weathering copper slabs, would require random ticking) (block entities out of scope for now)
     // TODO pushable by pistons
 
