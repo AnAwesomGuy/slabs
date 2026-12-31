@@ -1,30 +1,32 @@
 plugins {
-    id 'multiloader-loader'
+    id 'com.gradleup.shadow'
 }
 
 configurations {
-    commonJava {
+    common {
         canBeResolved = true
+        canBeConsumed = false
     }
-    commonResources {
-        canBeResolved = true
-    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
 }
 
 dependencies {
-    compileOnly project(':common')
-    commonJava project(path: ':common', configuration: 'commonJava')
-    commonResources project(path: ':common', configuration: 'commonResources')
+    common(project(path: ':common', configuration: 'common')) { transitive = false }
 }
 
-compileJava {
-    dependsOn configurations.commonJava
-    source configurations.commonJava
+compileJava.dependsOn ':common:compileJava'
+processResources.dependsOn ':common:processResources'
+
+jar {
+    archiveAppendix = project.name
+    archiveClassifier = 'dev-DO_NOT_USE'
 }
 
-processResources {
-    dependsOn configurations.commonResources
-    from configurations.commonResources
+shadowJar {
+    configurations = [project.configurations.common]
+    archiveAppendix = project.name
+    archiveClassifier = ''
 }
 
 /*
@@ -39,4 +41,4 @@ sourcesJar {
     dependsOn configurations.commonResources
     from configurations.commonResources
 }
- */
+*/

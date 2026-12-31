@@ -32,18 +32,20 @@ loom {
             generateRunConfig = true
             preferGradleTask = true
 //            systemProperties.put 'mixin.debug.export', 'true'
+//            systemProperties.put 'fabric.log.level', 'debug'
+            programArguments.add "--username=Dev"
         }
     }
 
 //    splitEnvironmentSourceSets()
-//
-//    mods {
-//        "$mod_id" {
-//            // split sources
-//            sourceSet sourceSets.main
-//            sourceSet sourceSets.client
-//        }
-//    }
+
+    mods {
+        net.fabricmc.loom.api.ModSettings
+        "$mod_id" {
+            sourceSet sourceSets.main
+            sourceSet project(':common').sourceSets.main
+        }
+    }
 }
 
 //fabricApi.configureDataGeneration()

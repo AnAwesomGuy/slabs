@@ -155,8 +155,8 @@ public /*abstract*/ class MixedSlabBlockEntity extends BlockEntity {
         return new BlockStatePair(this.topState, this.bottomState);
     }
 
-    // @Override // for Fabric!!
-    public BlockStatePair getRenderData() {
+    // @Override // for Fabric!! (returns Object because common is compiled separately now, so if it returns BlockStatePair, it will not override the getRenderData because that is declared with Object)
+    public Object getRenderData() {
         return this.getBlockStateData();
     }
 

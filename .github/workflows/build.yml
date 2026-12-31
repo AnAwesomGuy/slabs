@@ -22,8 +22,7 @@ jobs:
                     cache: 'gradle'
             -   name: build
                 run: |
-                    chmod +x ./gradlew
-                    ./gradlew build
+                    ./gradlew clean build
             -   name: upload build artifacts
                 continue-on-error: true
                 uses: actions/upload-artifact@v7

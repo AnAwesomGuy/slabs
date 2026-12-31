@@ -84,6 +84,7 @@ public abstract class CommonMixedSlabBlockStateModel implements BlockStateModel 
 
         // implement this for Fabric Rendering API and NeoForge's CustomUnbakedBlockStateModel
         // should a MapCodec.unit(INSTANCE)
+        // @Override
         public abstract MapCodec<? extends CommonMixedSlabBlockStateModel.Unbaked> codec();
     }
 }
