@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "special",
-    "base": "block/block",
+    "base": "slabs:mixed_slab",
     "model": {
       "type": "slabs:mixed_slab"
     }
